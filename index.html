@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Restaurant Menu</title>
+    <link rel="stylesheet" href="restaurant.css">
+</head>
+<body>
+    <header>
+        <h1>Ibom Restaurant</h1>
+    </header>
+    <div class="allergy-notice">
+        If you have a food allergy, intolerance or sensitivity, please speak to our waiter about ingredients before you order your meal.
+    </div>
+
+    <!-- Search and Home Button: Always visible -->
+    <section class="search-section">
+        <form id="menu-search-form">
+            <span class="search-icon">&#128269;</span>
+            <input type="text" id="menu-search" placeholder="Search menu..." />
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <!-- Food Menu Tab Start -->
+    <div class="main-tabs">
+        <button id="food-menu-tab" class="main-tab active">FOOD MENU</button>
+        <button id="drinks-menu-tab" class="main-tab">DRINKS MENU</button>
+    </div>
+    <!-- Food Menu Tab End -->
+
+    <!-- Food Menu Section -->
+    <section id="menu-section-area" style="display:none;">
+        <div id="menu-tabs" class="menu-tabs"></div>
+        <main></main>
+    </section>
+
+    <!-- Drinks Menu Section -->
+    <section id="drinks-section-area" style="display:none;">
+        <div id="drinks-tabs" class="menu-tabs"></div>
+        <div id="drinks-main"></div>
+    </section>
+
+    <aside id="order-section" style="position:fixed;top:0;right:0;width:320px;height:100vh;background:#fff;box-shadow:-2px 0 8px rgba(0,0,0,0.07);padding:24px 16px 16px 16px;overflow-y:auto;z-index:100;">
+        <h2>Order</h2>
+        <ul id="order-list" style="list-style:none;padding:0;margin:0 0 1em 0;"></ul>
+        <div id="order-total" style="font-weight:bold;font-size:1.2em;">Total: N0</div>
+    </aside>
+
+    <footer>
+        <div class="footer-content">
+            <img src="/Users/jerome/Project1/WhatsApp Image 2025-08-02 at 12.51.10.jpeg" alt="Company Logo" class="footer-logo" />
+            <div class="footer-texts">
+                <h2>Contact Us</h2>
+                <p>Plot 35 Woke Street, Sanni Abacha Road, Port Harcourt</p>
+                <p>Phone: +2349062435582</p>
+                <p>Email: reservations@rivotelinternational.com</p>
+                <p style="margin-top:1em;">
+                    Made with <span style="color:#8B0000;">&#10084;&#65039;</span> by the ICT department, Rivotels.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function createAddButton(item) {
+    const btn = document.createElement('button');
+    btn.className = 'add-to-order-btn';
+    btn.title = 'Add to order';
+    btn.innerHTML = '+';
+    btn.style.cssText = 'position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#8B0000;color:#fff;border:none;font-size:1.2em;cursor:pointer;';
+    btn.onclick = function(e) {
+        e.stopPropagation();
+        addToOrder(item);
+    };
+    return btn;
+}
+
+        const menuData = [
+    {
+        section: "Breakfast",
+        items: [
+    
+            { name: "English BREAKFAST", description: "Choice of egg, (scrambled,or sunny side up, or Spanish or plain omelet) bread, bacon, sausage, baked beans choice of tea or coffee or a glass of juice", price: "N9,500" },
+            { name: "Nigerian Breakfast", description: "Choice of boiled yam, or boiled potato or boiled plantain with a sauce or stew. Akara, akamu, tea, coffee or a glass of juice", price: "N9500" },
+            { name: "American Breakfast", description: "choice of boiled yam, or boiled potato or boiled plantain with a sauce or stew. Akara, akamu, tea, coffee or a glass of juice", price: "N9500" }
+
+        ]
+    },
+    {
+        section: "Drinks Menu",
+        subSections: [
+            {
+                name: "Soft Drinks",
+                items: [
+                    { name: "Coca Cola", price: "N1500" },
+                    { name: "Fanta", price: "N1500" },
+                    { name: "Sprite", price: "N1500" },
+                    { name: "Zero Coke", price: "N1500" },
+                    { name: "Amstel Malt", price: "N2000" },
+                    { name: "Maltina", price: "N2,000" },
+                    { name: "Guiness Malta", price: "N2,000" },
+                    { name: "Chivita", price: "N5,300" },
+                    { name: "5 Alive", price: "N5,300" },
+                    { name: "Frutta", price: "N5,300" },
+                    { name: "Nestle Water", price: "N1000" },
+                    { name: "Aquafina Water", price: "N1,200" }
+                ]
+            },
+            {
+                name: "Juices",
+                items: [
+                    { name: "Orange Juice",  price: "N6,500" },
+                    { name: "Pineapple Juice", price: "N6,500" },
+                    { name: "Water Melon Juice", price: "N6,500" },
+                    { name: "Apple Juice", price: "N6,500" },
+                    { name: "Carrot Juice",  price: "N7,000" },
+                    { name: "Virgin Colada",  price: "N8,500" },
+                    { name: "Cucumber Juice", price: "N6,500" },
+                    { name: "Smoothie", price: "N5,000" }
+                ]
+            },
+            {
+                name: "Beers",
+                items: [
+                    { name: "Guiness Small Stout",  price: "N2,900" },
+                    { name: "Guiness Big Stout", price: "N3,800" },
+                    { name: "Gulder", price: "N2,600" },
+                    { name: "Star Lager", price: "N2,600" },
+                    { name: "Legend Extra Stout", price: "N3,800" },
+                    { name: "Heineken Large", price: "N3,500" },
+                    { name: "Heineken Draught Beer", price: "N4,200" },
+                    { name: "Star Radler", price: "N2,500" },
+                    { name: "legend", price: "N2,900" },
+                    { name: "Origin Large", price: "N2,900" },
+                    { name: "Hero", price: "N2,600" },
+                    { name: "Harp", price: "N2,600"},
+                    { name: "Tiger Beer", price: "N2,600" },
+                    { name: "33 Lager", price: "N2,600" },
+                    { name: "Life", price: "N2,600" },
+                    { name: "Budweiser", price: "N2,600" },
+                    { name: "Smirnoff Ice Can", price: "N2,600" },
+                    { name: "Trophy Beer", price: "N3,900" },
+                    { name: "Flying Fish", price: "N3,900" },
+                    { name: "Smirnoff Ice Double Black", price: "N3,900" },
+                    { name: "Smirnoff Ice Gold", price: "N3,900" },
+                    { name: "Desperado", price: "N2,900" }
+                ]
+            },
+            {
+                name: "Energy Drinks",
+                items: [
+                    { name: "Odogwu Bitters", price: "N2,900" },
+                    { name: "Monster", price: "N4,700" },
+                    { name: "Power Horse", price: "N4,700" },
+                    { name: "Red Bull", price: "N4,700" },
+                    { name: "Black Bullet", price: "N4,700" },
+                    { name: "Blue Bullet",  price: "N4,700" },
+                    { name: "Climax", price: "N4,700" },
+                    { name: "Fearless Plastic (Black)",  price: "N4,700" },
+                    { name: "Fearless Plastic (Red)", price: "N4,700" }
+                ]
+            },
+            {
+                name: "Brandy",
+                items: [
+                    { name: "Hennessy VSOP", price: "N200,000"},
+                    { name: "Hennessy XO", price: "N280,800" },
+                    { name: "Martel VS", price: "N140,000" },
+                    { name: "Chateau Lafite", price: "N100,000" }
+                    
+                ]
+            },
+            {
+                name: "Vodka",
+                items: [
+                    { name: "Absolute Blue", price: "N72,000" },
+                    { name: "Smirnoff Vodka Red", price: "N75,400" },
+                    { name: "Smirnoff Vodka Citrus", price: "N75,400" },
+                    { name: "Smirnoff Vodka Blue", price: "N75,400" },
+                    { name: "Smirnoff Vodka Orange", price: "N75,400" }
+                ]
+            },
+            {
+                name: "Apperitifs",
+                items: [
+                    { name: "Campari", price: "N55,700" },
+                    { name: "Baileys", price: "N38,300" },
+                    { name: "Tequila Bianco", price: "N63,000" },
+                    { name: "Tequila Gold", price: "N63,200" },
+                    { name: "Bacardi Blanco", price: "N60,000" },
+                    { name: "Bacardi Gold", price: "N60,000" },
+                    { name: "Gordon Dry Gin", price: "N25,000" }
+                ]
+            },
+            {
+                name: "Red Wine",
+                items: [
+                    { name: "Nederburg Gabernet Sauvignon", price: "N33,200" },
+                    { name: "Four Cousin Natural Sweet Red", price: "N29,000" },
+                    { name: "Mouton Cadet", price: "N37,000" },
+                    { name: "Cuvée Spéciale", price: "N23,000" },
+                    { name: "Drost Dy Hof (Big)", price: "N23,200" },
+                    { name: "Carlo Rossi", price: "N32,500" },
+                    { name: "Drostdy Hof(Dinky)", price: "N12,800" }
+                 ]
+            },
+            {
+                name: "White Wine",
+                items: [
+                    { name: "Mortin Cadet", price: "N32,500" },
+                    { name: "Carlo Rossi", price: "N32,500" },
+                    { name: "Cuvee Speciale", price: "N23,200" },
+                    { name: "Martinellis", price: "N21,500" }
+                ]
+            },
+            {
+                name: "Champagne",
+                items: [
+                    { name: "Moet & Chandon Brut Imperial", price: "N522,000" },
+                    { name: "Moet & Chandon Rose Imperial", price: "N470,000" },
+                    { name: "Don Perignon", price: "N870,000" },
+                    { name: "Veuve Clicquot Rose Imperial", price: "N250,400" },
+                    { name: "Veuve Clicquot Brut", price: "N348,000" },
+                    { name: "Andre Brut", price: "N28,500" },
+                    { name: "Andre Rose", price: "N29,000" },
+                    { name: "Valeta(sparkling chamdor)", price: "N18,800" }
+                ]
+            },
+            {
+                name: "Mocktails",
+                items: [
+                    { name: "Chapman", price: "N5,400" },
+                    { name: "Rocky Shandy", price: "N6,500" },
+                    { name: "Pina Colada", price: "N10,500" }
+                ]
+            },
+            {
+                name: "Cocktails",
+                items: [
+                    { name: "Pina Colada", price: "N10,500" },
+                    { name: "Sex on the Beach", price: "N19,500" },
+                    { name: "Negroni", price: "N13,500" },
+                    { name: "Mojito", price: "N14,900" },
+                    { name: "Bees Knees", price: "N15,200" },
+                    { name: "Margarita", price: "N19,500" },
+                    { name: "Brown Bay Derby", price: "N14,500" },
+                    { name: "Espresso Martini", price: "N12,200" },
+                    { name: "Screw Driver", price: "N13,400" },
+                    { name: "Gin Fizz", price: "N12,500" },
+                    { name: "Ramos Fizz", price: "N18,500" },
+                    { name: "Caribbean Dream", price: "N10,000" },
+                    { name: "Sangaria", price: "N11,000" },
+                    { name: "Blue Lagoon", price: "N10,000" },
+                    { name: "Paradise", price: "N9,500" },
+                    { name: "Cosmopolitan", price: "N14,500" },
+                    { name: "Long Island", price: "N16,500" }
+                ]
+            },
+            {
+                name: "Hot Beverage",
+                items: [
+                    { name: "Hot Chocolate", price: "N4,200" },
+                    { name: "Cappuccino", price: "N4,200" },
+                    { name: "Espressor(Single)", price: "N2,800" },
+                    { name: "Espressor(Double)", price: "N5,000" },
+                    { name: "Café Latte", price: "N2,200" },
+                    { name: "Americano", price: "N5,000" },
+                    { name: "Mocha", price: "N5,000" },
+                    { name: "Ceylon Tea", price: "N2,000" },
+                    { name: "Flavoured Tea", price: "N3,500" },
+                    { name: "Local Flavoured Tea", price: "N3,500" }
+                ]
+            },
+            {
+                name: "Whiskey",
+                items: [
+                    { name: "Black Label", price: "N75,000" },
+                    { name: "Red Label", price: "N60,000" },
+                    { name: "Chivas Regal", price: "N34,800" },
+                    { name: "Jack Daniel's", price: "N58,400" },
+                    { name: "Glenfiddich 12 Years", price: "N125,000" },
+                    { name: "Glenfiddich 15 Years", price: "N185,900" },
+                    { name: "Glenfiddich 18 Years", price: "N248,000" },
+                    { name: "Jameson Irish Whiskey", price: "N80,000" },
+                    { name: "Jameson Black Barrel", price: "N101,500" }
+                ]
+            },
+            {
+                name: "Bourbon",
+                items: [
+                    { name: "Black Label", price: "N75,000" },
+                    { name: "Red Label", price: "N60,000" },
+                    { name: "Chival Regal", price: "N34,800" },
+                    { name: "Jack Daniel", price: "N58,400" },
+                    { name: "Glenfiddich 12 Years", price: "N125,000" },
+                    { name: "Glenfiddich 15 Years", price: "N185,900" },
+                    { name: "Glenfiddich 18 Years", price: "N248,000" },
+                    { name: "Jameson Irish Whiskey", price: "N80,000" },
+                    { name: "Jameson Black Barrel", price: "N101,500" }
+                ]
+            }
+        
+        
+        ]
+    },
+    {
+        section: "PepperSoup",
+        items: [
+            { name: "Catfish Peppersoup", description: "Served with freshly baked bread roll and butter", price: "N12,800" },
+            { name: "Goat meat Peppersoup", description: "Served with freshly baked bread roll and butter", price: "N12,800" },
+            { name: "Chicken Peppersoup", description: "Served with freshly baked bread roll and butter", price: "N10,500" },
+            { name: "Cowtail Peppersoup", description: "Served with freshly baked bread roll and butter", price: "N10,500" },
+            { name: "Tilapia Peppersoup", description: "Served with freshly baked bread roll and butter", price: "N10,500" },
+            { name: "Assorted Peppersoup", description: "Served with freshly baked bread roll and butter", price: "N10,500" }
+        ]
+    },
+    {
+        section: "Finger Foods",
+        items: [
+            { name: "Suya", price: "N5,500" },
+            { name: "Jumbo Prawns", description: "Served in chilli sauce", price: "N23,900" },
+            { name: "Butterfly Prawns", price: "N23,900" },
+            { name: "Hot Chicken wings", description: "12Pcs", price: "N7,000" },
+            { name: "Spring rolls", price: "N5,800" },
+            { name: "Samosa", price: "N5,800" },
+            { name: "Spicy gizzard", description: "12pcs", price: "N12,000" },
+            { name: "Club Sandwich", price: "N12,200" },
+            { name: "Spicy Snail", price: "N12,800" },
+            { name: "Peppered fried goat meat", price: "N10,800" },
+            { name: "Crips chips", price: "N5,400" },
+            { name: "Toast or Tuna Sandwich", price: "N5,500" },
+            { name: "Shawarma", description: "Beef or Chicken", price: "N7,000" },
+            { name: "Roasted Chicken and Chips", price: "N9,400" },
+            { name: "Kebab", description: "Beef or Chicken", price: "N10,900" },
+            { name: "Fish sole meuniere", description: "grilled sole fish served with butter sauce", price: "N9,300" },
+            { name: "Grilled fresh fillet fish", description: "Served with a bed of tomato vegetable sauce with lemon sauce", price: "N10,500" },
+            { name: "Oven grilled tilapia fish or croaker fish", description: "Served with pepper tomato sauce", price: "N10,500" },
+            { name: "Chicken and chips", description: "Served with pepper tomato sauce", price: "N13,500" }
+            
+
+
+        ]
+    }, 
+    {
+        section: "Nigerian Delight Specials",
+        items: [
+            { name: "Jollof Rice", description: "A west African dish, made with a combination of spices and tomato stew, usually served with salad and fried plantain", price: "N14,500" },
+            { name: "Fried Rice", description: "Made with a combination of spices, diced with vegetables usually served with salad and fried plantain", price: "N14,500" },
+            { name: "Native rice", description: "A west African dish, made with a combination of spices and palm oil, usually served with salad and fried plantain", price: "N14,500" },
+            { name: "Fried Rice & Fish", description: "Fried rice, with a side spiced tomato stew, usually served with salaf and fried plantain", price: "N15,000" },
+            { name: "Jollof Rice & Fish", description: "Jollof rice, with a side spiced tomato stew, usually served with salad and fried plantain", price: "N15,000" },
+            { name: "Native Rice & Fish", description: "Native rice, with a side spiced tomato stew, usually served with salad and fried plantain", price: "N15,000" },
+            { name: "Coconut Rice", description: "A rice dish made with a combination of spices and coconut falvor, usually served with salad and fried plantain", price: "N14,500" }
+            
+        ]
+    },
+    {
+        section: "Nigerian Soups",
+        items: [
+            { name: "Seafood Okra", description: "Made with Okra, Isam, Ngolo, shrimps or prawns, served with Chicken, beef, goat meat or fish", price: "N23,200" },
+            { name: "Efo Riro", description: "Prepared with assorted meat, fish and a large quantity of spinach, served with chicken, beef or goat meat or fish.", price: "N14,500" },
+            { name: "Ofe Nsala", description: "Served with chicken, beef, goat meat or fish", price: "N14,500" },
+            { name: "Egusi Soup", description: "Made with ground melon seeds, served with chicken, beef, goat meat or fish", price: "N14,500" },
+            { name: "Ogbono Soup", description: "Made with ground ogbono seeds, served with chicken, beef, goat meat or fish", price: "N14,500" },
+            { name: "Bitter leaf Soup", description: "Made with bitter leaf and assorted meat, served with chicken, beef, goat meat or fish", price: "N14,500" },
+            { name: "Edikan-Ikong", description: "Maded from mixed green vegetables(water leaf, pumpkin, ugu)garnished with dry fish, served with chicken, beef, goat meat or fish", price: "N14,500" },
+            { name: "Banga Soup", description: "Made with palm nut extract and assorted meat, served with chicken, beef, goat meat or fish", price: "N14,500" },
+            { name: "Okra soup", description: "Made with okro, meat or fish, palm oil, smoked cat fish and traditional spices, served with chicken, beef or goat meat, or fish", price: "N14,500" },
+            { name: "Fisherman soup", description: "Made with fish, snail, prawns served with chicken, beef, goat meat or fish", price: "N23,200" },
+            { name: "Golden Tulip special", description: "Rivers soup cooked with assorted sea food, tilapia fish, croaker fish, prawns, snail,isam and ngolo", price: "N23,300" },
+            { name: "Vegetable Soup", description: "Made with assorted vegetables and spices, served with chicken, beef, goat meat or fish", price: "N14,500" }
+            
+        ]
+    },
+    {
+        section: "Continental Dishes",
+        items: [
+            { name: "Prawns Provencal", description: "Jumbo prawns in ginger, chili pepper & tomato sauce served with duo of mashed carrots and potatoes, basmati rice or french fries", price: "N23,500" },
+            { name: "Grilled Fillet Fish", price: "N15,000" },
+            { name: "Grilled Chicken Breast", description: "Boneless chicken marinated and grilled, could be served on a bed of tomato sauce", price: "N15,000" },
+            { name: "Vegetable Noodles & Eggs", description: "Ramen noodles made with carrots and vegetables with a choice of omellete, boiled eggs or scrambled eggs", price: "N9,500" },
+            { name: "Chinese fried rice", description: "Served with a choice of goat meat, fish, chicken or beef", price: "N21,500" },
+            { name: "Spaghetti Arabiata", description: "Pasta with Italian tomato sauce & spicy fresh chilies", price: "N10,500" },
+            { name: "Penne Carbonara", description: "PPenne mixed with white sauce, mushroom, sautè bacon & parmesan cheese", price: "N14,500" },
+            { name: "Spaghetti Stroganoff", description: "White sauce with shredded beef, green mushroom", price: "N12,200" },
+            { name: "Spaghetti Bolognese", description: "Italian classic with mincemeat sauce", price: "N14,500" },
+            { name: "Lasagna", description: "Mushrooms, minced beef in ready-made pasta sauce with cottage parmesan cheese", price: "N15,000" },
+            { name: "Chicken cordon Bleu", description: "De-bone chicken breast filled with mozzarella cheese & ham breaded, deep fied, served woth brown sauce & fresh vegetables with the choice of chips or rice", price: "N14,500" },
+            { name: "Wiener Schnitzel", description: "Chicken or beef. Pounded steak or deep fried chicken seasoned with bread crumbs, served with pepper sauce or Basmati rice or french fries", price: "N14,500" },
+            { name: "Grilled T-Bone Steak", description: "Seasone dwith steak spices, grilled on flat stove to your taste, served with  pepprcorn sauce, fresh vegetables, oven baked potatoes or french fries", price: "N27,300" },
+            { name: "Lamb chops", description: "Tender lamb chops seved with mint sauce, vegetables, oven baked or french fries", price: "N15,000" },
+            { name: "Grilled Fillet steak", description: "Beef fillet medallions of 250g seasoned & grilled, served with sauce of choice peppercorn, mushroom or barbeque", price: "N27,300" },
+            { name: "Napolitan Spaghetti", description: "Pasta with traditional fresh Italian tomato sauce", price: "N10,500" }
+            
+            
+            
+        ]
+    },
+    {
+        section: "Vegetarian corner",
+        items: [
+            { name: "Vegetable Sandwich", description: "Two slices of bread filled with mixed vegetable", price: "N7,000" },
+            { name: "Vegetable fried Rice", description: "basmati rice fried with mixed vegetable", price: "N8,500" },
+            { name: "Biryani Rice", description: "Basmati rice cooked with a fragrant, mildly spice rice dish that goes with any rich vegetarian curry", price: "N10,000" },
+            { name: "Dal Garam Masala", description: "Dal cooked with ground spices originated in India.", price: "N12,500" },
+            { name: "Vegetable Lasagne", description: "Homemade lasagna baked with vegetables and tomato, white sauce and parmesan cheese", price: "N12,500" },
+            { name: "Vegetable Pizza", description: "Oven baked Pizza with tomato vegetable and mozzarella cheeze", price: "N9,900" }
+           
+        ]
+    },
+    {
+        section: "Desserts",
+        items: [
+            { name: "Homemade Cream Caramel",  price: "N8,000" },
+            { name: "Homemade Cream Brule", price: "N8,000" },
+            { name: "Cheese & biscuit",  price: "N4,500" },
+            { name: "Cheesecake", description: "Classic cheesecake with a graham cracker crust", price: "N5,500" },
+            { name: "Fruit Salad", description: "Fresh seasonal fruits served with honey", price: "N4,000" },
+            { name: "Ice Cream", description: "Choice of vanilla, chocolate or strawberry", price: "N6,000" }
+        ]
+    },
+    {
+        section: "Salads",
+        items: [
+            { name: "Mixed Vegetable salad", description: "Lettuce, tomato, cucumber, green pepper, carrot, & mayonnaise served with french dressing", price: "N7,000" },
+            { name: "Greek Salad", description: "Tomatoes, cucumbers, olives, feta cheese, and olive oil dressing", price: "N8,200" },
+            { name: "Chicken Hawai Salad", description: "Diced chicken, pineapple & mayonnaise served with green and black olives dressing", price: "N9,900" },
+            { name: "Russian Salad", description: "Potatoes, green beans, tomatoes, carrots with Russian dressing", price: "N8,700" },
+            { name: "Tomato Salad", description: "Tomato, black olive, green olive and onion ring", price: "N7,900" },
+            { name: "Chef Salad", description: "sliced roasted beef, smiked chicken breast, matured cheese, boiled egg, shredded cabbage, carrot & lettuce", price: "N10,900" }
+        ]
+    },
+    {
+        section: "Pizza",
+        items: [
+            { name: "Golden Tulip Pizza special", description: "Mushroom, diced chicken, olive, tomato, cheese", price: "N12,000" },
+            { name: "Pizza Margarita", description: "Oregano, basil, tomato & sauce", price: "N11,900" },
+            { name: "Pizza Napolitana", description: "Fresh tomato sauce, oregano, mozzarella cheese & black olives", price: "N11,900" },
+            { name: "Four Season Pizza", description: "Mushroom, green pepper, prawns, sweet corn & cheese", price: "N15,600" },
+            { name: "Seafood Pizza", description: "Tomato, oregano, olive, assorted seafood & cheese", price: "N15,600" },
+            { name: "Meat Lover Pizza", description: "Barbeque sauce, chopped bacon, beef sausage, chicken sausage, shredded beef, tomato, olive & cheese", price: "N14,900" },
+            { name: "BBQ Chicken Pizza", description: "Grilled chicken with BBQ sauce and cheese", price: "N14,000" }
+    ]
+    }
+
+];
+
+// Hide menu sections by default
+document.getElementById('menu-section-area').style.display = 'none';
+document.getElementById('drinks-section-area').style.display = 'none';
+
+// Show menu sections when FOOD MENU tab is clicked
+document.getElementById('food-menu-tab').onclick = function() {
+    document.getElementById('menu-section-area').style.display = 'block';
+    document.getElementById('drinks-section-area').style.display = 'none';
+    renderTabs(null);
+    renderMenu(null);
+};
+
+// Show drinks sections when DRINKS MENU tab is clicked
+// In your window.onload or initialization:
+document.getElementById('drinks-menu-tab').onclick = function() {
+    document.getElementById('drinks-section-area').style.display = 'block';
+    document.getElementById('menu-section-area').style.display = 'none';
+    renderDrinksTabs(null);      // Show all drink submenus
+    renderDrinksMenu(null);      // Show all drink items
+};
+
+// Optionally, hide menu sections when page loads
+window.onload = function () {
+    document.getElementById('menu-section-area').style.display = 'block';
+    document.getElementById('drinks-section-area').style.display = 'none';
+    renderTabs(null);
+    renderMenu(null);
+};
+
+// Remove or comment out this block:
+// document.getElementById('home-btn').onclick = function() {
+//     // Show all sections and all items
+//     renderTabs(null);      // No active tab
+//     renderMenu(null);      // No filter
+//     document.getElementById('menu-search').value = '';
+// };
+
+function renderTabs(activeSection) {
+    const tabsContainer = document.getElementById('menu-tabs');
+    tabsContainer.innerHTML = '';
+
+    menuData.forEach(section => {
+        const tab = document.createElement('button');
+        tab.className = 'menu-tab' + (section.section === activeSection ? ' active' : '');
+        tab.textContent = section.section;
+        tab.onclick = () => {
+            renderTabs(section.section);
+            renderMenu(section.section);
+        };
+        tabsContainer.appendChild(tab);
+    });
+}
+
+function renderMenu(activeSection) {
+    const main = document.querySelector('main');
+    main.innerHTML = '';
+
+    menuData.forEach(section => {
+        if (activeSection && section.section !== activeSection) return;
+        if (!section.items) return;
+
+        const sectionDiv = document.createElement('section');
+        sectionDiv.className = 'menu-section';
+
+        section.items.forEach(item => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'menu-item';
+
+            const h3 = document.createElement('h3');
+            h3.textContent = item.name;
+            itemDiv.appendChild(h3);
+
+            const price = document.createElement('span');
+            price.className = 'price';
+            price.textContent = item.price;
+            itemDiv.appendChild(price);
+
+            const desc = document.createElement('p');
+            desc.className = 'description';
+            desc.textContent = item.description || '';
+            itemDiv.appendChild(desc);
+
+            itemDiv.style.position = 'relative';
+            itemDiv.appendChild(createAddButton(item));
+
+            if (item.description) {
+                itemDiv.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('description')) return;
+                    // Close all other open descriptions in this section
+                    const allItems = itemDiv.parentElement.querySelectorAll('.menu-item.show-desc');
+                    allItems.forEach(el => {
+                        if (el !== itemDiv) el.classList.remove('show-desc');
+                    });
+                    // Toggle this one
+                    itemDiv.classList.toggle('show-desc');
+                });
+                itemDiv.style.cursor = 'pointer';
+            } else {
+                itemDiv.style.cursor = 'default';
+            }
+
+            sectionDiv.appendChild(itemDiv);
+        });
+
+        main.appendChild(sectionDiv);
+    });
+}
+
+// Helper function to render a drinks subsection
+function renderDrinksSubSection(container, subSection) {
+    const sectionDiv = document.createElement('section');
+    sectionDiv.className = 'menu-section';
+
+    subSection.items.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'menu-item';
+
+        const h3 = document.createElement('h3');
+        h3.textContent = item.name;
+        itemDiv.appendChild(h3);
+
+        const price = document.createElement('span');
+        price.className = 'price';
+        price.textContent = item.price;
+        itemDiv.appendChild(price);
+
+        const desc = document.createElement('p');
+        desc.className = 'description';
+        desc.textContent = item.description || '';
+        itemDiv.appendChild(desc);
+
+        // Add the "Add to Order" button
+        const addButton = createAddButton(item);
+        itemDiv.appendChild(addButton);
+
+        if (item.description) {
+            itemDiv.addEventListener('click', function(e) {
+                if (e.target.classList.contains('description')) return;
+                // Close all other open descriptions in this section
+                const allItems = itemDiv.parentElement.querySelectorAll('.menu-item.show-desc');
+                allItems.forEach(el => {
+                    if (el !== itemDiv) el.classList.remove('show-desc');
+                });
+                // Toggle this one
+                itemDiv.classList.toggle('show-desc');
+            });
+            itemDiv.style.cursor = 'pointer';
+        } else {
+            itemDiv.style.cursor = 'default';
+        }
+
+        sectionDiv.appendChild(itemDiv);
+    });
+
+    container.appendChild(sectionDiv);
+}
+
+// Initial render: show all sections and items
+renderTabs(null);
+renderMenu(null);
+
+// Simple menu search/filter
+// Enhanced search functionality with highlighting
+// Simple menu search/filter - CORRECTED VERSION
+// Simple menu search/filter - CORRECTED VERSION
+document.getElementById('menu-search-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const query = document.getElementById('menu-search').value.trim().toLowerCase();
+
+    // Get the content containers
+    const menuMain = document.querySelector('main');
+    const drinksMain = document.getElementById('drinks-main');
+
+    // Clear previous content in the main containers
+    menuMain.innerHTML = '';
+    drinksMain.innerHTML = '';
+
+
+
+    let foundInMenu = false;
+    let foundInDrinks = false;
+
+    // Search through all sections
+    menuData.forEach(section => {
+        try {
+            if (section.section === "Drinks Menu") {
+                // Handle Drinks Menu with subsections
+                if (section.subSections) {
+                    section.subSections.forEach(subSection => {
+                        const matchingItems = subSection.items.filter(item => {
+                            const text = (item.name + ' ' + (item.description || '') + ' ' + item.price).toLowerCase();
+                            return text.includes(query);
+                        });
+
+                        if (matchingItems.length > 0) {
+                            foundInDrinks = true;
+                            renderSearchResultSection(drinksMain, subSection.name, matchingItems, query);
+                        }
+                    });
+                }
+            } else {
+                // Handle regular menu sections
+                const matchingItems = section.items.filter(item => {
+                    const text = (item.name + ' ' + (item.description || '') + ' ' + item.price).toLowerCase();
+                    return text.includes(query);
+                });
+
+                if (matchingItems.length > 0) {
+                    foundInMenu = true;
+                    renderSearchResultSection(menuMain, section.section, matchingItems, query);
+                }
+            }
+        } catch (error) {
+            console.error("Error searching section:", section.section, error);
+        }
+    });
+
+    // Show messages if no results are found
+    if (!foundInMenu) {
+        const noResultsDiv = document.createElement('div');
+        noResultsDiv.className = 'menu-section';
+        noResultsDiv.innerHTML = '<p>No food items found matching your search.</p>';
+        menuMain.appendChild(noResultsDiv);
+    }
+    if (!foundInDrinks) {
+        const noResultsDiv = document.createElement('div');
+        noResultsDiv.className = 'menu-section';
+        noResultsDiv.innerHTML = '<p>No drinks found matching your search.</p>';
+        drinksMain.appendChild(noResultsDiv);
+    }
+
+    // Show/hide sections based on results
+    document.getElementById('menu-section-area').style.display = foundInMenu ? 'block' : 'none';
+    document.getElementById('drinks-section-area').style.display = foundInDrinks ? 'block' : 'none';
+
+    // Show/hide tabs based on results
+    document.getElementById('menu-tabs').style.display = foundInMenu ? 'block' : 'none';
+    document.getElementById('drinks-tabs').style.display = foundInDrinks ? 'block' : 'none';
+
+    // Re-render tabs to ensure navigation remains intact
+    renderTabs(null);
+    renderDrinksTabs(null);
+});
+
+// Helper function to render a section of search results
+function renderSearchResultSection(container, sectionName, items, query) {
+    const sectionDiv = document.createElement('section');
+    sectionDiv.className = 'menu-section'; // or 'search-results-section' if preferred
+
+    const h2 = document.createElement('h2');
+    h2.textContent = sectionName;
+    sectionDiv.appendChild(h2);
+
+    items.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'menu-item';
+
+        const h3 = document.createElement('h3');
+        if (query) {
+            const regex = new RegExp(escapeRegExp(query), 'gi');
+            h3.innerHTML = item.name.replace(regex, match => `<span class="search-highlight">${match}</span>`);
+        } else {
+            h3.textContent = item.name;
+        }
+        itemDiv.appendChild(h3);
+
+        const descPriceRow = document.createElement('div');
+        descPriceRow.className = 'desc-price-row';
+
+        // Always add description element
+        const desc = document.createElement('p');
+        desc.className = 'description';
+        if (query && item.description) {
+            const regex = new RegExp(escapeRegExp(query), 'gi');
+            desc.innerHTML = item.description.replace(regex, match => `<span class="search-highlight">${match}</span>`);
+        } else {
+            desc.textContent = item.description || '';
+        }
+        descPriceRow.appendChild(desc);
+
+        const price = document.createElement('span');
+        price.className = 'price';
+        if (query) {
+            const regex = new RegExp(escapeRegExp(query), 'gi');
+            price.innerHTML = item.price.replace(regex, match => `<span class="search-highlight">${match}</span>`);
+        } else {
+            price.textContent = item.price;
+        }
+        descPriceRow.appendChild(price);
+
+        itemDiv.appendChild(descPriceRow);
+        sectionDiv.appendChild(itemDiv);
+    });
+
+    container.appendChild(sectionDiv);
+}
+
+// Helper function to escape regex special characters
+function escapeRegExp(string) {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Add this function anywhere in your <script> before it's called
+
+function renderDrinksTabs(activeSubSection) {
+    const tabsContainer = document.getElementById('drinks-tabs');
+    tabsContainer.innerHTML = '';
+
+    // Find the drinks section
+    const drinksSection = menuData.find(section => section.section === "Drinks Menu");
+    if (!drinksSection || !drinksSection.subSections) return;
+
+    drinksSection.subSections.forEach(subSection => {
+        const tab = document.createElement('button');
+        tab.className = 'menu-tab' + (subSection.name === activeSubSection ? ' active' : '');
+        tab.textContent = subSection.name;
+        tab.onclick = () => {
+            renderDrinksTabs(subSection.name);
+            renderDrinksMenu(subSection.name);
+        };
+        tabsContainer.appendChild(tab);
+    });
+}
+
+function renderDrinksMenu(activeSubSection) {
+    const drinksMain = document.getElementById('drinks-main');
+    drinksMain.innerHTML = '';
+
+    // Find the drinks section in menuData
+    const drinksSection = menuData.find(section => section.section === "Drinks Menu");
+    if (!drinksSection || !drinksSection.subSections) return;
+
+    drinksSection.subSections.forEach(subSection => {
+        // If a subSection filter is provided, only render that one
+        if (activeSubSection && subSection.name !== activeSubSection) return;
+        renderDrinksSubSection(drinksMain, subSection);
+    });
+}
+    
+let order = [];
+
+function addToOrder(item) {
+    // Check if item already in order
+    const found = order.find(i => i.name === item.name && i.price === item.price);
+    if (found) {
+        found.qty += 1;
+    } else {
+        order.push({ ...item, qty: 1 });
+    }
+    renderOrder();
+}
+
+function renderOrder() {
+    const orderList = document.getElementById('order-list');
+    const orderTotal = document.getElementById('order-total');
+    orderList.innerHTML = '';
+    let total = 0;
+    order.forEach(item => {
+        // Remove commas and N, then parse as int
+        const priceNum = parseInt(item.price.replace(/[^0-9]/g, '')) || 0;
+        total += priceNum * item.qty;
+        const li = document.createElement('li');
+        li.style.marginBottom = '0.5em';
+        li.innerHTML = `
+            <span>${item.name}</span>
+            <span style="float:right;">N${priceNum.toLocaleString()} x ${item.qty}</span>
+            <button style="margin-left:8px;color:#8B0000;background:none;border:none;cursor:pointer;" title="Remove" onclick="removeFromOrder('${item.name.replace(/'/g,"\\'")}','${item.price}')">&times;</button>
+        `;
+        orderList.appendChild(li);
+    });
+    orderTotal.textContent = 'Total: N' + total.toLocaleString();
+}
+
+// Remove item from order
+function removeFromOrder(name, price) {
+    order = order.filter(item => !(item.name === name && item.price === price));
+    renderOrder();
+}
+
+// Expose removeFromOrder to global scope for inline onclick
+window.removeFromOrder = removeFromOrder;
+    </script>
+</body>
+</html>

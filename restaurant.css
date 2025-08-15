@@ -1,0 +1,350 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #2c2c2c; /* Dark gray text */
+    background: linear-gradient(135deg, #fff8f0 0%, #ffe4e1 100%);
+    margin-right: 340px;
+}
+
+header {
+    background-color: #d35400;
+    color: #d35400;
+    padding: 1rem;
+    position: relative;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Align content to the left */
+    background-image: url("/Users/jerome/Project1/photo_2025-08-02 13.45.46.jpeg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.company-logo {
+    height: 40px;
+    width: auto;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    border-radius: 8px;
+    object-fit: contain;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.header-artwork {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 60px;
+    width: auto;
+    border-radius: 10px;
+    object-fit: cover;
+    opacity: 0.85;
+    box-shadow: 0 2px 8px rgba(211,84,0,0.10);
+}
+
+.menu-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 2em;
+    margin: 2rem;
+    padding: 1rem;
+    border-bottom: 2px solid #d35400; /* Warm orange accent */
+    background: #fff6f2;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(211,84,0,0.05);
+}
+
+.menu-section h2 {
+    font-size: 2em;
+    font-weight: bold;
+    color: #d35400; /* Warm orange */
+    margin-bottom: 1em;
+    text-align: left;
+}
+
+.menu-item {
+    flex: 1 1 calc(25% - 24px); /* 4 per row, with gap */
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: 16px;
+    margin-bottom: 0;
+    cursor: pointer;
+    min-width: 200px;
+    max-width: 300px;
+    position: relative;
+    transition: box-shadow 0.2s;
+}
+
+.menu-item:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+}
+
+.menu-item h3 {
+    margin: 0 0 0.5em 0;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #8B0000;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.menu-item .desc-price-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+.menu-item .description {
+    display: none;
+    margin-top: 0.5em;
+    color: #333;
+    font-size: 0.97em;
+    background: #f8f8f8;
+    padding: 8px;
+    border-radius: 4px;
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 100%;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.menu-item.show-desc .description {
+    display: block;
+}
+
+.price {
+    display: block;
+    margin: 0.5em 0 0 0;
+    font-weight: bold;
+    color: #8B0000;
+    font-size: 1.1em;
+    margin: 0;
+    white-space: nowrap;
+}
+
+footer {
+    background-color: #000;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+.allergy-notice {
+    background-color: #ffe4e1;
+    color: #8B0000;
+    text-align: center;
+    font-weight: bold;
+    padding: 1em;
+    margin: 1em auto 0 auto;
+    border-radius: 8px;
+    max-width: 700px;
+    font-size: 1.1em;
+    box-shadow: 0 2px 8px rgba(211,84,0,0.07);
+}
+
+.search-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2em 0;
+}
+
+#menu-search-form {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 2px 8px rgba(211,84,0,0.07);
+    padding: 0.5em 1em;
+}
+
+#menu-search {
+    border: none;
+    outline: none;
+    padding: 0.7em 1em;
+    font-size: 1.1em;
+    border-radius: 30px;
+    width: 220px;
+    background: #fff6f2;
+    color: #8B0000;
+}
+
+.search-icon {
+    font-size: 1.3em;
+    color: #d35400;
+    margin-left: -2em;
+    margin-right: 0.5em;
+    pointer-events: none;
+}
+
+#menu-search-form button,
+.home-btn {
+    background: #d35400;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 0.7em 1.5em;
+    font-size: 1em;
+    margin-left: 0.5em;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s, color 0.2s;
+}
+
+#menu-search-form button:hover,
+.home-btn:hover {
+    background: #8B0000;
+}
+
+.menu-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 2em 0 1em 0;
+    gap: 0.5em;
+}
+
+.menu-tab {
+    background: #fff6f2;
+    color: #d35400;
+    border: 2px solid #d35400;
+    border-radius: 20px;
+    padding: 0.5em 1.5em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.menu-tab.active {
+    background: #d35400;
+    color: #fff;
+}
+
+header h1 {
+    font-family: 'Brush Script MT', 'Pacifico', cursive, sans-serif;
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 0;
+    letter-spacing: 2px;
+    /* Optional: add a little left padding if needed */
+    padding-left: 0.5em;
+}
+
+.footer-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2em;
+    position: relative;
+}
+
+.footer-logo {
+    height: 40px;
+    width: auto;
+    border-radius: 8px;
+    object-fit: contain;
+    margin-top: 0.5em;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.footer-texts {
+    margin: 0 auto;
+    text-align: center;
+    width: 100%;
+}
+
+.main-tabs {
+    display: flex;
+    justify-content: center;
+    margin: 2em 0 1em 0;
+}
+
+.main-tab {
+    background: #d35400;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 0.8em 2em;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(211,84,0,0.10);
+    transition: background 0.2s, color 0.2s;
+}
+
+/* Add this to your existing CSS */
+.search-highlight {
+    background-color: #ffeb3b;
+    font-weight: bold;
+    padding: 0 2px;
+    border-radius: 3px;
+    color: #8B0000;
+}
+
+
+/* Add these transition effects for smoother UI */
+#menu-section-area, #drinks-section-area {
+    transition: all 0.3s ease;
+}
+
+/* Ensure search results maintain your styling */
+.search-results-section {
+    margin: 2rem;
+    padding: 1rem;
+    border-bottom: 2px solid #d35400;
+    background: #fff6f2;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(211,84,0,0.05);
+}
+
+.main-tab.active,
+.main-tab:hover {
+    background: #8B0000;
+    color: #fff;
+}
+
+#order-section {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    background: #fff;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.07);
+    padding: 24px 16px 16px 16px;
+    z-index: 100;
+    border-radius: 0 0 0 12px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transition: max-height 0.2s;
+    min-height: 100px;
+}
+
+#order-section h2 {
+    margin-top: 0;
+}
+
+#order-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1em 0;
+}
+
+#order-total {
+    font-weight: bold;
+    font-size: 1.2em;
+}
