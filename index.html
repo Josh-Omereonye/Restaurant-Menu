@@ -785,48 +785,6 @@ function renderDrinksMenu(activeSubSection) {
     });
 }
     
-let order = [];
-
-function addToOrder(item) {
-    // Check if item already in order
-    const found = order.find(i => i.name === item.name && i.price === item.price);
-    if (found) {
-        found.qty += 1;
-    } else {
-        order.push({ ...item, qty: 1 });
-    }
-    renderOrder();
-}
-
-function renderOrder() {
-    const orderList = document.getElementById('order-list');
-    const orderTotal = document.getElementById('order-total');
-    orderList.innerHTML = '';
-    let total = 0;
-    order.forEach(item => {
-        // Remove commas and N, then parse as int
-        const priceNum = parseInt(item.price.replace(/[^0-9]/g, '')) || 0;
-        total += priceNum * item.qty;
-        const li = document.createElement('li');
-        li.style.marginBottom = '0.5em';
-        li.innerHTML = `
-            <span>${item.name}</span>
-            <span style="float:right;">N${priceNum.toLocaleString()} x ${item.qty}</span>
-            <button style="margin-left:8px;color:#8B0000;background:none;border:none;cursor:pointer;" title="Remove" onclick="removeFromOrder('${item.name.replace(/'/g,"\\'")}','${item.price}')">&times;</button>
-        `;
-        orderList.appendChild(li);
-    });
-    orderTotal.textContent = 'Total: N' + total.toLocaleString();
-}
-
-// Remove item from order
-function removeFromOrder(name, price) {
-    order = order.filter(item => !(item.name === name && item.price === price));
-    renderOrder();
-}
-
-// Expose removeFromOrder to global scope for inline onclick
-window.removeFromOrder = removeFromOrder;
     </script>
 </body>
 </html>
