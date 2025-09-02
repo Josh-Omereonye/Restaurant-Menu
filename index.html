@@ -8,7 +8,13 @@
 </head>
 <body>
     <header>
-        <h1>Ibom Restaurant</h1>
+        <img src="Golden Tulip.png" alt="Company Logo" class="company-logo" />
+        <h1>Welcome to Ibom Restaurant</h1>
+        <div class="header-curve">
+            <svg viewBox="0 0 500 100" preserveAspectRatio="none">
+                <path d="M0,0 Q250,120 500,0 L500,100 L0,100 Z" fill="#ffd700"/>
+            </svg>
+        </div>
     </header>
     <div class="allergy-notice">
         If you have a food allergy, intolerance or sensitivity, please speak to our waiter about ingredients before you order your meal.
@@ -17,7 +23,6 @@
     <!-- Search and Home Button: Always visible -->
     <section class="search-section">
         <form id="menu-search-form">
-            <span class="search-icon">&#128269;</span>
             <input type="text" id="menu-search" placeholder="Search menu..." />
             <button type="submit">Search</button>
         </form>
@@ -42,15 +47,9 @@
         <div id="drinks-main"></div>
     </section>
 
-    <aside id="order-section" style="position:fixed;top:0;right:0;width:320px;height:100vh;background:#fff;box-shadow:-2px 0 8px rgba(0,0,0,0.07);padding:24px 16px 16px 16px;overflow-y:auto;z-index:100;">
-        <h2>Order</h2>
-        <ul id="order-list" style="list-style:none;padding:0;margin:0 0 1em 0;"></ul>
-        <div id="order-total" style="font-weight:bold;font-size:1.2em;">Total: N0</div>
-    </aside>
-
     <footer>
         <div class="footer-content">
-            <img src="/Users/jerome/Project1/WhatsApp Image 2025-08-02 at 12.51.10.jpeg" alt="Company Logo" class="footer-logo" />
+    
             <div class="footer-texts">
                 <h2>Contact Us</h2>
                 <p>Plot 35 Woke Street, Sanni Abacha Road, Port Harcourt</p>
@@ -348,7 +347,7 @@
             { name: "Jollof Rice", description: "A west African dish, made with a combination of spices and tomato stew, usually served with salad and fried plantain", price: "N14,500" },
             { name: "Fried Rice", description: "Made with a combination of spices, diced with vegetables usually served with salad and fried plantain", price: "N14,500" },
             { name: "Native rice", description: "A west African dish, made with a combination of spices and palm oil, usually served with salad and fried plantain", price: "N14,500" },
-            { name: "Fried Rice & Fish", description: "Fried rice, with a side spiced tomato stew, usually served with salaf and fried plantain", price: "N15,000" },
+            { name: "Fried Rice & Fish", description: "Fried rice, with a side spiced tomato stew, usually served with salad and fried plantain", price: "N15,000" },
             { name: "Jollof Rice & Fish", description: "Jollof rice, with a side spiced tomato stew, usually served with salad and fried plantain", price: "N15,000" },
             { name: "Native Rice & Fish", description: "Native rice, with a side spiced tomato stew, usually served with salad and fried plantain", price: "N15,000" },
             { name: "Coconut Rice", description: "A rice dish made with a combination of spices and coconut falvor, usually served with salad and fried plantain", price: "N14,500" }
@@ -488,6 +487,9 @@ function renderTabs(activeSection) {
     tabsContainer.innerHTML = '';
 
     menuData.forEach(section => {
+        // Skip the Drinks Menu section in the food menu tabs
+        if (section.section === "Drinks Menu") return;
+
         const tab = document.createElement('button');
         tab.className = 'menu-tab' + (section.section === activeSection ? ' active' : '');
         tab.textContent = section.section;
@@ -529,7 +531,7 @@ function renderMenu(activeSection) {
             itemDiv.appendChild(desc);
 
             itemDiv.style.position = 'relative';
-            itemDiv.appendChild(createAddButton(item));
+            
 
             if (item.description) {
                 itemDiv.addEventListener('click', function(e) {
@@ -577,9 +579,6 @@ function renderDrinksSubSection(container, subSection) {
         desc.textContent = item.description || '';
         itemDiv.appendChild(desc);
 
-        // Add the "Add to Order" button
-        const addButton = createAddButton(item);
-        itemDiv.appendChild(addButton);
 
         if (item.description) {
             itemDiv.addEventListener('click', function(e) {
